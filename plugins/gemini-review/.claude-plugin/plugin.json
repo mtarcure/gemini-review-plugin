@@ -1,0 +1,8 @@
+{
+  "name": "gemini-review",
+  "version": "1.0.0",
+  "description": "Multi-model code review using Gemini 3.1 Pro from inside Claude Code.",
+  "author": {
+    "name": "Mtarcure"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "gemini-review-plugin",
+  "version": "1.0.0",
+  "description": "Gemini 3.1 Pro code review plugin for Claude Code",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mtarcure/gemini-review-plugin.git"
+  },
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "gemini",
+    "code-review",
+    "multi-model"
+  ]
+}

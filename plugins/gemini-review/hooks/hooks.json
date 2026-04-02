@@ -1,0 +1,16 @@
+{
+  "description": "Optional stop-time Gemini review gate. Set GEMINI_REVIEW_GATE=1 to enable.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/stop-review-gate.mjs\"",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}
