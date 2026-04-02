@@ -84,6 +84,44 @@ Gemini actively tries to find reasons the change should not ship. More aggressiv
 /gemini:review --base main --scope branch
 ```
 
+### Review Specific Files
+
+```bash
+# Review all Python files
+/gemini:review --files "**/*.py"
+
+# Review specific directories
+/gemini:review --dirs src,lib
+
+# Adversarial review of smart contracts
+/gemini:adversarial-review --files "contracts/**/*.sol"
+```
+
+File mode sends **full file contents** (not just diffs) to Gemini, using its 1M token context window. This is useful for security audits and architecture reviews where the diff alone doesn't tell the full story.
+
+### Model Selection
+
+```bash
+# Deep review with Gemini 3.1 Pro (default)
+/gemini:review --model pro
+
+# Fast review with Gemini 3 Flash
+/gemini:review --model flash
+
+# Use Gemini 2.5 Pro
+/gemini:review --model 2.5-pro
+```
+
+| Alias | Model | Best For |
+|-------|-------|----------|
+| `pro` | gemini-3.1-pro-preview | Deep analysis, security audits, complex logic |
+| `flash` | gemini-3-flash-preview | Quick checks, style review, fast iteration |
+| `3-pro` | gemini-3-pro-preview | Balanced depth and speed |
+| `2.5-pro` | gemini-2.5-pro | Alternative perspective, proven stable |
+| `2.5-flash` | gemini-2.5-flash | Fastest option, simple reviews |
+
+Or pass any model name directly: `--model gemini-3.1-pro-preview`
+
 ### Review Gate (Auto-Review on Stop)
 
 Enable the review gate to automatically run a Gemini review when Claude finishes work:
@@ -144,6 +182,16 @@ Three model families. Three perspectives. One codebase.
 |-------------|-------------|---------|
 | `GEMINI_API_KEY` | Google AI API key (required) | -- |
 | `GEMINI_REVIEW_GATE` | Enable stop hook review gate | `0` (disabled) |
+
+### Command Arguments
+
+| Flag | Description | Example |
+|------|-------------|---------|
+| `--model <name>` | Model selection (pro, flash, 2.5-pro, 2.5-flash, or full name) | `--model flash` |
+| `--base <ref>` | Base branch for diff | `--base main` |
+| `--scope <mode>` | Diff scope: auto, working-tree, or branch | `--scope branch` |
+| `--files <glob>` | Review matching files (full content, not diff) | `--files "**/*.py"` |
+| `--dirs <paths>` | Review all files in directories (comma-separated) | `--dirs src,lib` |
 
 ## Plugin Structure
 
